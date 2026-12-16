@@ -68,7 +68,7 @@ function card(a){
  el.querySelector('.title').textContent=a.title;el.querySelector('.num').textContent=a.id;
  let thumb=el.querySelector('img');
  if(filtered.indexOf(a)<6)thumb.loading='eager';
- thumb.src=a.id==='102'?'./assets/102-original.webp':media(a.id);
+ thumb.src=media(a.id);
  el.querySelector('.open').onclick=()=>openWork(a,filtered);
  let save=el.querySelector('.save');save.dataset.save=a.id;save.onclick=()=>toggle(a.id);
  return el
@@ -117,7 +117,7 @@ async function openWork(a,selection){
  compare.hidden=true;compare.onclick=null;
  const original='./assets/'+a.id+'-original.webp';
  $('#number').textContent='Exhibit '+a.id;$('#name').textContent=a.title;
- $('#medium').textContent=({glb:'Interactive model · Dynamo',stl:'Interactive model · STL',image:'Submitted design image',graph:'Submitted Dynamo graph'})[a.kind];
+ $('#medium').textContent=a.restored?'Interactive model · Reconstructed from submission':({glb:'Interactive model · Dynamo',stl:'Interactive model · STL',image:'Submitted design image',graph:'Submitted Dynamo graph'})[a.kind];
  $('#statement').hidden=!a.desc;$('#description').textContent=a.desc;
  $('#hint').textContent=a.model?'Preparing 3D view…':'';$('#viewtools').hidden=true;
  $('.through span').textContent=(pool.findIndex(x=>x.id===a.id)+1)+' / '+pool.length;
@@ -145,7 +145,7 @@ async function openWork(a,selection){
    }
    compare.hidden=false;
    compare.onclick=()=>showOriginal(preview.hidden);
-   showOriginal(a.id==='102');
+   showOriginal(false);
   }
  }catch(error){
   if(seq!==serial)return;
