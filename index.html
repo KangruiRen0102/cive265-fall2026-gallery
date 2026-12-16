@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f0f0ed">
+<meta name="description" content="An exhibition of student pavilions for Week of Welcome on the University of Alberta Quad. CIV E 265, Fall 2026.">
+<title>Pavilion Studies — CIV E 265, University of Alberta</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+<a class="skip" href="#collection">Skip to collection</a>
+<header>
+  <div class="wrap topbar">
+    <a href="#top" class="brand" aria-label="CIV E 265 home"><img src="./mark.svg" alt=""><b>CIV E 265</b></a>
+    <span class="institution">University of Alberta</span>
+    <nav><a class="current" href="#top">Exhibition</a><a href="#collection">Collection</a><button data-about>About</button></nav>
+    <button id="saved" aria-label="Saved works" title="Saved works"><i data-icon="bookmark"></i><span>Saved</span><span id="savedCount"></span></button>
+  </div>
+</header>
+<main>
+<section id="exhibition">
+  <div class="wrap stage">
+   <div class="intro">
+    <p class="eyebrow"><span class="bar"></span>Fall 2026 <span class="slash">/</span> Dynamo Exhibition</p>
+    <h1>Pavilion<br><em>Studies</em></h1>
+    <p class="lede">Parametric pavilions designed for Week of Welcome on the University of Alberta Quad.</p>
+    <a class="primary" href="#collection"><i data-icon="grid"></i>Explore collection</a>
+   </div>
+   <div class="feature">
+     <button id="heroOpen" aria-label="Open featured work"><img id="heroImg" alt="" fetchpriority="high"></button>
+     <div class="featurefoot">
+       <div class="caption" aria-live="polite"><span class="capline"></span><button id="heroTitle"></button><button id="hero3d" class="three"><i data-icon="cube"></i> View in 3D</button></div>
+       <div class="paging"><span id="position"></span><button id="prev" class="circ" aria-label="Previous featured pavilion"><i data-icon="left"></i></button><button id="next" class="circ" aria-label="Next featured pavilion"><i data-icon="right"></i></button></div>
+     </div>
+   </div>
+  </div>
+</section>
+<section class="wrap collection" id="collection">
+  <div class="tools">
+    <h2><span id="collectionName">Collection</span><sup id="count"></sup></h2>
+    <label class="search"><i data-icon="search"></i><input type="search" id="q" placeholder="Search works" aria-label="Search works by title, number or keyword"></label>
+    <div class="sorter"><button id="filter" aria-expanded="false" aria-controls="filters"><i data-icon="filter"></i><span>Filter</span><b hidden></b></button>
+      <div id="filters" hidden>
+       <fieldset><legend>Show</legend><label><input type="radio" name="kind" value="all" checked>All works</label><label><input type="radio" name="kind" value="3d">Interactive models</label><label><input type="radio" name="kind" value="image">Image studies</label><label><input type="radio" name="kind" value="focus">Featured works</label></fieldset>
+       <fieldset><legend>Order</legend><label><input type="radio" name="sort" value="curated" checked>Exhibition order</label><label><input type="radio" name="sort" value="alpha">Title A–Z</label></fieldset>
+       <button id="resetFilters">Reset filters</button>
+      </div>
+    </div>
+    <div class="layout"><button id="gridView" aria-label="Grid view" aria-pressed="true"><i data-icon="grid"></i></button><button id="listView" aria-label="List view" aria-pressed="false"><i data-icon="list"></i></button></div>
+  </div>
+  <div id="matches" class="sr" aria-live="polite"></div>
+  <div id="works"></div>
+  <div id="empty" hidden><h3></h3><p></p><button class="primary" id="clear">Show all works</button></div>
+  <div id="more"><button class="outline" id="loadmore">Show more</button><span></span></div>
+</section>
+</main>
+<footer><div class="wrap"><span><b>CIV E 265</b> &nbsp; / &nbsp; University of Alberta</span><button data-about>About the exhibition</button><a href="#top">Back to top</a></div></footer>
+<dialog id="detail" aria-label="Pavilion viewer">
+ <div class="show">
+   <div class="art">
+    <div class="asset"><img id="preview" alt=""><canvas id="model" hidden aria-label="Interactive pavilion model" tabindex="0"></canvas></div>
+    <button class="back" id="back"><i data-icon="left"></i>Collection</button>
+    <button class="expand circ" id="expand" aria-label="Expand view"><i data-icon="expand"></i></button>
+    <div id="viewtools">
+     <div id="modes"><button data-mode="color" aria-pressed="true">Colour</button><button data-mode="clay" aria-pressed="false">Clay</button><button data-mode="wire" aria-pressed="false">Wireframe</button></div>
+     <div class="controls">
+      <button id="spin" aria-label="Auto-rotate" title="Auto-rotate" aria-pressed="false"><i data-icon="orbit"></i></button>
+      <button id="plan" title="Top view" aria-label="Top view"><i data-icon="top"></i></button>
+      <button id="front" title="Front view" aria-label="Front view"><i data-icon="front"></i></button>
+      <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+      <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+      <button id="home" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i></button>
+     </div>
+    </div>
+    <p id="hint" role="status"></p>
+   </div>
+   <aside>
+    <div class="asideTop"><span id="number"></span><button id="keep" aria-label="Save work" aria-pressed="false"><i data-icon="bookmark"></i></button><button class="close" aria-label="Close viewer"><i data-icon="x"></i></button></div>
+    <div class="writing"><h2 id="name"></h2><p id="medium"></p>
+     <button type="button" id="compare" hidden>View original image</button>
+     <div id="statement"><h3>From the designer</h3><p id="description"></p></div>
+     <p class="endnote">CIV E 265 &nbsp; / &nbsp; Fall 2026<br>University of Alberta</p>
+    </div>
+    <div class="through"><button id="prevWork"><i data-icon="left"></i>Previous</button><span></span><button id="nextWork">Next<i data-icon="right"></i></button></div>
+   </aside>
+ </div>
+</dialog>
+<dialog id="about" aria-labelledby="abouttitle">
+  <button class="close circ" aria-label="Close about"><i data-icon="x"></i></button>
+  <p class="eyebrow"><span class="bar"></span>CIV E 265 &nbsp; / &nbsp; Fall 2026</p>
+  <h2 id="abouttitle">About the exhibition</h2>
+  <p>What would make you stop on your first walk across the Quad?</p>
+  <p>For Week of Welcome at the University of Alberta, each student designed a pavilion where people could meet, find shade or pause between events. The same patch of campus inspired timber waves, folded roofs, open arches and more.</p>
+  <h3>Designing with Dynamo</h3>
+  <p>Students built rules into their designs. Change the span of an arch or the number of ribs, and the model updates along with the quantities of material it needs.</p>
+  <h3>Featured pavilions</h3>
+  <p>The six featured projects were selected for architectural expression, originality, parametric design, structural coherence and use of materials and colour. The selection is independent of course grades.</p>
+  <h3>Visiting the collection</h3>
+  <p id="stats"></p>
+  <p>Each work belongs to its student designer. The exhibition pairs excerpts from their design statements with views rendered from their submissions or images they supplied. The numbers identify exhibits. Bookmarks stay in this browser.</p>
+</dialog>
+<noscript>Please enable JavaScript to explore the pavilions.</noscript>
+<script src="./collection.js"></script>
+<script src="./viewer.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
