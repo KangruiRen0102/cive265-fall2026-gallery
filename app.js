@@ -21,7 +21,7 @@ const svg=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 $$('[data-icon]').forEach(el=>el.innerHTML=svg(el.dataset.icon));
 let saved=new Set(),savedOnly=false,query='',page=24,filtered=[],layout='grid';
 const data=window.exhibits, featured=data.filter(a=>a.featured).sort((a,b)=>a.featured-b.featured),dict=new Map(data.map(a=>[a.id,a]));
-const media=(id,cover=false)=>{let f=id+(cover?'-cover.webp':'.svg');return window.pictures?.[f]||'./assets/'+f};
+const media=(id,cover=false)=>{let f=id+(cover?'-cover.webp':'.svg');return window.pictures?.[f]||'./assets/'+f+(dict.get(id)?.converted?'?v=2':'')};
 const storageKey='cive265-pavilionstudies-2026';
 try{saved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(id=>dict.has(id)))}catch{}
 let ft=0;
@@ -64,7 +64,7 @@ function setLayout(value){layout=value;press($('#gridView'),value==='grid');pres
 $('#gridView').onclick=()=>setLayout('grid');$('#listView').onclick=()=>setLayout('list');
 function card(a){
  let el=document.createElement('article');el.className='card';
- el.innerHTML='<button class="open"><span class="picture"><img loading="lazy" decoding="async" alt=""><span class="num"></span></span><span class="label"><span class="title"></span><span class="format"><i>'+svg(a.model?'cube':'image')+'</i>'+(a.model?'3D':a.kind==='graph'?'Graph':'Image')+'</span></span></button><button class="save"><i>'+svg('bookmark')+'</i></button>';
+ el.innerHTML='<button class="open"><span class="picture"><img loading="lazy" decoding="async" alt=""><span class="num"></span></span><span class="label"><span class="title"></span><span class="format"><i>'+svg(a.model?'cube':'image')+'</i>'+('3D')+'</span></span></button><button class="save"><i>'+svg('bookmark')+'</i></button>';
  el.querySelector('.title').textContent=a.title;el.querySelector('.num').textContent=a.id;
  let thumb=el.querySelector('img');
  if(filtered.indexOf(a)<6)thumb.loading='eager';
@@ -82,7 +82,7 @@ function draw(restart=true){
  if(restart)page=24;
  let kind=$('input[name=kind]:checked').value,sort=$('input[name=sort]:checked').value;
  $('#filter b').hidden=kind==='all'&&sort==='curated';
- filtered=data.filter(a=>(!savedOnly||saved.has(a.id))&&(kind==='all'||kind==='focus'&&a.featured||kind==='3d'&&a.model||kind==='image'&&!a.model)&&(!query||a.id===query.replace(/^#/,'').padStart(3,'0')||(a.title+' '+a.desc).toLowerCase().includes(query)));
+ filtered=data.filter(a=>(!savedOnly||saved.has(a.id))&&(kind==='all'||kind==='focus'&&a.featured||kind==='original'&&a.original)&&(!query||a.id===query.replace(/^#/,'').padStart(3,'0')||(a.title+' '+a.desc).toLowerCase().includes(query)));
  if(sort==='alpha')filtered.sort((a,b)=>a.title.localeCompare(b.title,'en',{sensitivity:'base'}));
  $('#collectionName').textContent=savedOnly?'Saved works':'Collection';$('#count').textContent=filtered.length;
  $('#matches').textContent=filtered.length+' works found';$('#empty').hidden=filtered.length>0;
@@ -115,7 +115,7 @@ async function openWork(a,selection){
  }
  let preview=$('#preview'),canvas=$('#model'),compare=$('#compare');
  compare.hidden=true;compare.onclick=null;
- const original='./assets/'+a.id+'-original.webp';
+ const original=a.submitted?'./assets/'+a.id+'-submitted.svg':'./assets/'+a.id+'-original.webp';
  $('#number').textContent='Exhibit '+a.id;$('#name').textContent=a.title;
  $('#medium').textContent=a.restored?'Interactive model · Reconstructed from submission':({glb:'Interactive model · Dynamo',stl:'Interactive model · STL',image:'Submitted design image',graph:'Submitted Dynamo graph'})[a.kind];
  $('#statement').hidden=!a.desc;$('#description').textContent=a.desc;
@@ -164,7 +164,7 @@ $('#minus').onclick=()=>model?.zoom(.8);$('#plus').onclick=()=>model?.zoom(1.25)
 $$('[data-mode]').forEach(b=>b.onclick=()=>changeMode(b.dataset.mode));
 $$('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 let nModels=data.filter(a=>a.model).length;
-$('#stats').textContent='Explore '+data.length+' works, including '+nModels+' interactive models. Drag to turn a model, or switch to the top view to see how its parts fit together. The remaining works are shown through student images and Dynamo graphs.';
+$('#stats').textContent='Explore '+data.length+' works, including '+nModels+' interactive models. Drag to turn a model, or switch to the top view to see how its parts fit together. Where available, select View original image to compare the model with the designer’s submission.';
 $$('[data-about]').forEach(b=>b.onclick=()=>{$('#about').showModal();$('#about').scrollTop=0});
 $('#about').onclick=e=>{let b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.currentTarget.close()};
 document.addEventListener('keydown',e=>{

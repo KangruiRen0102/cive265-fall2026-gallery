@@ -43,7 +43,7 @@
     <label class="search"><i data-icon="search"></i><input type="search" id="q" placeholder="Search works" aria-label="Search works by title, number or keyword"></label>
     <div class="sorter"><button id="filter" aria-expanded="false" aria-controls="filters"><i data-icon="filter"></i><span>Filter</span><b hidden></b></button>
       <div id="filters" hidden>
-       <fieldset><legend>Show</legend><label><input type="radio" name="kind" value="all" checked>All works</label><label><input type="radio" name="kind" value="3d">Interactive models</label><label><input type="radio" name="kind" value="image">Image studies</label><label><input type="radio" name="kind" value="focus">Featured works</label></fieldset>
+       <fieldset><legend>Show</legend><label><input type="radio" name="kind" value="all" checked>All works</label><label><input type="radio" name="kind" value="original">With original image</label><label><input type="radio" name="kind" value="focus">Featured works</label></fieldset>
        <fieldset><legend>Order</legend><label><input type="radio" name="sort" value="curated" checked>Exhibition order</label><label><input type="radio" name="sort" value="alpha">Title A–Z</label></fieldset>
        <button id="resetFilters">Reset filters</button>
       </div>
@@ -102,8 +102,8 @@
   <p>Each work belongs to its student designer. The exhibition pairs excerpts from their design statements with views rendered from their submissions or images they supplied. The numbers identify exhibits. Bookmarks stay in this browser.</p>
 </dialog>
 <noscript>Please enable JavaScript to explore the pavilions.</noscript>
-<script src="./collection.js"></script>
+<script src="./collection.js?v=2"></script>
 <script src="./viewer.js"></script>
-<script src="./app.js"></script>
+<script src="./app.js?v=2"></script>
 </body>
 </html>
