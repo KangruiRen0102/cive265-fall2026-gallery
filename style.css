@@ -28,7 +28,7 @@ h1 em{font:italic 1.093em/.79 "Times New Roman",Times,serif;letter-spacing:-.069
 .primary{margin-top:30px;background:var(--ink);color:white}
 .primary:hover:not(:disabled),a.primary:hover{background:var(--red);color:white}.primary svg{width:16px;height:16px}
 .outline{border:1px solid #b9b9b2}.outline:hover:not(:disabled){border-color:var(--red)}
-.feature{position:relative;min-width:0;display:grid;grid-template-rows:1fr 72px}
+.feature{position:relative;min-width:0;display:grid;grid-template-rows:1fr minmax(76px,auto)}
 #heroOpen{min-width:0;position:relative;margin:0 -6.8% 0 -4.5%}
 #heroImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.16,1,.3,1);cursor:zoom-in}
 #heroOpen{isolation:isolate}#heroImg{mix-blend-mode:normal;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,black 4%,black 96%,transparent);mask-composite:intersect}
@@ -36,7 +36,12 @@ h1 em{font:italic 1.093em/.79 "Times New Roman",Times,serif;letter-spacing:-.069
 @keyframes rise{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.enter{animation:rise .36s both}
 .featurefoot{justify-content:space-between;gap:15px;padding:0 0 23px 8%}
 .caption{gap:13px;min-width:0}.capline{display:block;height:1px;width:31px;flex:none;background:var(--ink)}
-#heroTitle{font-size:1rem;text-align:left;letter-spacing:-.027em;line-height:1.15}
+#heroTitle{display:block;min-width:0;overflow-wrap:anywhere;font-size:1rem;text-align:left;letter-spacing:-.027em;line-height:1.15}
+.credit{min-width:0}.title,.byline{display:block}
+.byline{color:var(--grey);font-size:.91rem;line-height:1.35;letter-spacing:-.01em;margin-top:5px;overflow-wrap:anywhere}
+#heroAuthor{font-size:.855rem;margin-top:4px}
+#author{font-size:1.075rem;letter-spacing:-.02em;line-height:1.35;overflow-wrap:anywhere;margin-top:12px}
+#author+#medium{margin-top:5px}
 .three{gap:7px;color:#575752;border-left:1px solid #c3c3bc;flex:none;padding-left:14px;font-size:.875rem;letter-spacing:-.01em}
 .three svg{width:17px;height:17px}.paging{gap:9px}.paging>span{font:.875rem Consolas,monospace;margin-right:10px;white-space:nowrap}.paging small{font:inherit;color:#75756e}.circ{border:1px solid #b8b8b2;border-radius:50%;width:40px;height:40px;flex:none}
 .circ:hover:not(:disabled){color:#fff;background:var(--ink);border-color:var(--ink)}.circ svg{width:18px;height:18px}
@@ -99,7 +104,7 @@ aside{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 }
 @media(max-width:900px){
  .stage{min-height:449px}.topbar{height:74px}.institution{display:none}h1{font-size:10.1vw}.eyebrow{font-size:.75rem;gap:8px;letter-spacing:.065em}
- .lede{font-size:1rem;max-width:18em}.primary{height:46px;margin-top:23px}.feature{grid-template-rows:1fr 70px}
+ .lede{font-size:1rem;max-width:18em}.primary{height:46px;margin-top:23px}
  .three{font-size:0;gap:0;border:0}.three svg{width:20px;height:20px}.circ{width:36px;height:36px}.paging{gap:6px}.caption{gap:2px}#heroTitle{font-size:.94rem}
  #works{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{gap:17px}.layout{padding-left:15px;gap:10px}
 }
@@ -116,6 +121,7 @@ aside{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .lede{line-height:1.45;max-width:23em}.intro .primary{display:none}.feature{display:block;margin-top:6px}#heroOpen{width:110%;margin-left:-5%;height:66vw}
  .featurefoot{padding:8px 0 23px;gap:7px}.paging>span{font-size:.8rem}.three{padding-left:6px}.paging button{width:34px;height:34px}.caption{max-width:65%}
  .collection{padding-top:32px;padding-bottom:48px}.tools{flex-wrap:wrap;gap:12px 15px;margin-bottom:19px}.tools h2{font-size:2.05rem;gap:6px}sup{font-size:.8rem}
+ .byline,#heroAuthor{font-size:.84rem}.paging{flex:none}#author{font-size:1rem;margin-top:8px}
  .search{order:4;width:100%;height:38px}#filter span{display:none}#filter{width:28px;gap:2px}#filters{right:-60px}.layout{padding-left:12px;gap:8px}.layout svg{width:20px}
  #works{gap:24px 13px}.title{font-size:1rem;letter-spacing:-.02em}.label{margin-top:9px}.card .format{display:none}.num{font-size:.75rem;top:7px;left:9px}.save{right:0;top:0;padding:8px}.save svg{width:16px;height:16px}
  .list .open{padding-left:37px;padding-right:34px;grid-template-columns:78px 1fr;gap:10px}.list .picture img{max-height:59px}

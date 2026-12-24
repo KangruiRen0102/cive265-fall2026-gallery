@@ -25,10 +25,14 @@ const media=(id,cover=false)=>{let f=id+(cover?'-cover.webp':'.svg');return wind
 const storageKey='cive265-pavilionstudies-2026';
 try{saved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(id=>dict.has(id)))}catch{}
 let ft=0;
+const byline=a=>'By '+a.author;
+const searchText=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[-‐‑\s]+/g,' ').trim();
+const searchable=new Map(data.map(a=>[a.id,[a.title,a.author,a.desc].map(searchText).join('\n')]));
 function feature(n,animate=true){
  ft=(n+featured.length)%featured.length;
  let item=featured[ft],img=$('#heroImg');img.src=media(item.id,true);img.alt=item.title;
- $('#heroTitle').textContent=item.title;$('#heroOpen').setAttribute('aria-label','View '+item.title+' in 3D');
+ $('#heroName').textContent=item.title;$('#heroAuthor').textContent=byline(item);
+ $('#heroOpen').setAttribute('aria-label','View '+item.title+' by '+item.author+' in 3D');
  $('#position').innerHTML=String(ft+1).padStart(2,'0')+' <small>/ '+String(featured.length).padStart(2,'0')+'</small>';
  if(animate){img.classList.remove('enter');void img.offsetWidth;img.classList.add('enter')}
 }
@@ -55,7 +59,7 @@ function reset(savedState=false){savedOnly=savedState;$('#q').value='';query='';
 $('#saved').onclick=()=>{reset(!savedOnly);jump()};
 $('#clear').onclick=()=>{reset();jump()};
 $('nav a[href="#collection"]').onclick=()=>reset();$('.intro a').onclick=()=>reset();
-$('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();draw()};
+$('#q').oninput=e=>{query=searchText(e.target.value);draw()};
 function setFilter(show){$('#filters').hidden=!show;$('#filter').setAttribute('aria-expanded',String(show))}
 $('#filter').onclick=()=>setFilter($('#filters').hidden);
 document.addEventListener('click',e=>{if(!e.target.closest('.sorter'))setFilter(false)});
@@ -64,7 +68,8 @@ function setLayout(value){layout=value;press($('#gridView'),value==='grid');pres
 $('#gridView').onclick=()=>setLayout('grid');$('#listView').onclick=()=>setLayout('list');
 function card(a){
  let el=document.createElement('article');el.className='card';
- el.innerHTML='<button class="open"><span class="picture"><img loading="lazy" decoding="async" alt=""><span class="num"></span></span><span class="label"><span class="title"></span><span class="format"><i>'+svg(a.model?'cube':'image')+'</i>'+('3D')+'</span></span></button><button class="save"><i>'+svg('bookmark')+'</i></button>';
+ el.innerHTML='<button class="open"><span class="picture"><img loading="lazy" decoding="async" alt=""><span class="num"></span></span><span class="label"><span class="credit"><span class="title"></span><span class="byline"></span></span><span class="format"><i>'+svg(a.model?'cube':'image')+'</i>3D</span></span></button><button class="save"><i>'+svg('bookmark')+'</i></button>';
+ el.querySelector('.byline').textContent=byline(a);
  el.querySelector('.title').textContent=a.title;el.querySelector('.num').textContent=a.id;
  let thumb=el.querySelector('img');
  if(filtered.indexOf(a)<6)thumb.loading='eager';
@@ -82,12 +87,12 @@ function draw(restart=true){
  if(restart)page=24;
  let kind=$('input[name=kind]:checked').value,sort=$('input[name=sort]:checked').value;
  $('#filter b').hidden=kind==='all'&&sort==='curated';
- filtered=data.filter(a=>(!savedOnly||saved.has(a.id))&&(kind==='all'||kind==='focus'&&a.featured||kind==='original'&&a.original)&&(!query||a.id===query.replace(/^#/,'').padStart(3,'0')||(a.title+' '+a.desc).toLowerCase().includes(query)));
+ filtered=data.filter(a=>(!savedOnly||saved.has(a.id))&&(kind==='all'||kind==='focus'&&a.featured||kind==='original'&&a.original)&&(!query||a.id===query.replace(/^#/,'').padStart(3,'0')||searchable.get(a.id).includes(query)));
  if(sort==='alpha')filtered.sort((a,b)=>a.title.localeCompare(b.title,'en',{sensitivity:'base'}));
  $('#collectionName').textContent=savedOnly?'Saved works':'Collection';$('#count').textContent=filtered.length;
- $('#matches').textContent=filtered.length+' works found';$('#empty').hidden=filtered.length>0;
+ $('#matches').textContent=filtered.length+(filtered.length===1?' work found':' works found');$('#empty').hidden=filtered.length>0;
  let blank=savedOnly&&!saved.size;$('#empty h3').textContent=blank?'No saved works yet':'No matching works';
- $('#empty p').textContent=blank?'Select the bookmark on any pavilion to keep it here.':'Try another title, keyword or exhibit number.';
+ $('#empty p').textContent=blank?'Select the bookmark on any pavilion to keep it here.':'Try another title, student name, keyword or exhibit number.';
  $('#works').replaceChildren();add()
 }
 $('#loadmore').onclick=()=>{let old=page;page+=24;add(old);$('#works').children[old]?.querySelector('.open').focus({preventScroll:true});$('#works').children[old]?.scrollIntoView({block:'nearest'})};
@@ -116,7 +121,7 @@ async function openWork(a,selection){
  let preview=$('#preview'),canvas=$('#model'),compare=$('#compare');
  compare.hidden=true;compare.onclick=null;
  const original=a.submitted?'./assets/'+a.id+'-submitted.svg':'./assets/'+a.id+'-original.webp';
- $('#number').textContent='Exhibit '+a.id;$('#name').textContent=a.title;
+ $('#number').textContent='Exhibit '+a.id;$('#name').textContent=a.title;$('#author').textContent=byline(a);
  $('#medium').textContent=a.restored?'Interactive model · Reconstructed from submission':({glb:'Interactive model · Dynamo',stl:'Interactive model · STL',image:'Submitted design image',graph:'Submitted Dynamo graph'})[a.kind];
  $('#statement').hidden=!a.desc;$('#description').textContent=a.desc;
  $('#hint').textContent=a.model?'Preparing 3D view…':'';$('#viewtools').hidden=true;

@@ -7,7 +7,7 @@
 <meta name="description" content="An exhibition of student pavilions for Week of Welcome on the University of Alberta Quad. CIV E 265, Fall 2026.">
 <title>Pavilion Studies — CIV E 265, University of Alberta</title>
 <link rel="icon" href="./mark.svg">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body id="top">
 <a class="skip" href="#collection">Skip to collection</a>
@@ -31,7 +31,7 @@
    <div class="feature">
      <button id="heroOpen" aria-label="Open featured work"><img id="heroImg" alt="" fetchpriority="high"></button>
      <div class="featurefoot">
-       <div class="caption" aria-live="polite"><span class="capline"></span><button id="heroTitle"></button><button id="hero3d" class="three"><i data-icon="cube"></i> View in 3D</button></div>
+       <div class="caption" aria-live="polite"><span class="capline"></span><button id="heroTitle"><span id="heroName"></span><span id="heroAuthor" class="byline"></span></button><button id="hero3d" class="three"><i data-icon="cube"></i> View in 3D</button></div>
        <div class="paging"><span id="position"></span><button id="prev" class="circ" aria-label="Previous featured pavilion"><i data-icon="left"></i></button><button id="next" class="circ" aria-label="Next featured pavilion"><i data-icon="right"></i></button></div>
      </div>
    </div>
@@ -40,7 +40,7 @@
 <section class="wrap collection" id="collection">
   <div class="tools">
     <h2><span id="collectionName">Collection</span><sup id="count"></sup></h2>
-    <label class="search"><i data-icon="search"></i><input type="search" id="q" placeholder="Search works" aria-label="Search works by title, number or keyword"></label>
+    <label class="search"><i data-icon="search"></i><input type="search" id="q" placeholder="Title or name" aria-label="Search by title, student name, exhibit number or keyword"></label>
     <div class="sorter"><button id="filter" aria-expanded="false" aria-controls="filters"><i data-icon="filter"></i><span>Filter</span><b hidden></b></button>
       <div id="filters" hidden>
        <fieldset><legend>Show</legend><label><input type="radio" name="kind" value="all" checked>All works</label><label><input type="radio" name="kind" value="original">With original image</label><label><input type="radio" name="kind" value="focus">Featured works</label></fieldset>
@@ -78,7 +78,7 @@
    </div>
    <aside>
     <div class="asideTop"><span id="number"></span><button id="keep" aria-label="Save work" aria-pressed="false"><i data-icon="bookmark"></i></button><button class="close" aria-label="Close viewer"><i data-icon="x"></i></button></div>
-    <div class="writing"><h2 id="name"></h2><p id="medium"></p>
+    <div class="writing"><h2 id="name"></h2><p id="author"></p><p id="medium"></p>
      <button type="button" id="compare" hidden>View original image</button>
      <div id="statement"><h3>From the designer</h3><p id="description"></p></div>
      <p class="endnote">CIV E 265 &nbsp; / &nbsp; Fall 2026<br>University of Alberta</p>
@@ -102,8 +102,8 @@
   <p>Each work belongs to its student designer. The exhibition pairs excerpts from their design statements with views rendered from their submissions or images they supplied. The numbers identify exhibits. Bookmarks stay in this browser.</p>
 </dialog>
 <noscript>Please enable JavaScript to explore the pavilions.</noscript>
-<script src="./collection.js?v=2"></script>
+<script src="./collection.js?v=3"></script>
 <script src="./viewer.js"></script>
-<script src="./app.js?v=2"></script>
+<script src="./app.js?v=3"></script>
 </body>
 </html>
